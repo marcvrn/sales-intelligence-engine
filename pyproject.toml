@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "local-conversation-intelligence"
+version = "0.2.0"
+requires-python = ">=3.10"
+description = "Classify call transcripts with Jev and query saved labels"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+[project.optional-dependencies]
+mlx = ["mlx-lm==0.26.2", "transformers==4.57.6"]
+[project.scripts]
+conversations = "conversation_intelligence.__main__:main"
+[tool.setuptools.package-data]
+conversation_intelligence = ["*.html", "*.json", "*.js", "*.css"]

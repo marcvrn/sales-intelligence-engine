@@ -1,0 +1,18 @@
+[
+  {"id":"pain_customers","group":"Pain points","name":"Not enough customers","definition":"The prospect says they struggle to attract leads, customers, bookings, or sufficient sales."},
+  {"id":"pain_visibility","group":"Pain points","name":"Poor visibility","definition":"The prospect says their business is hard to discover or has weak online visibility or marketing reach."},
+  {"id":"pain_manual","group":"Pain points","name":"Manual work","definition":"The prospect describes repetitive manual work, duplicate entry, or inefficient administrative tasks."},
+  {"id":"pain_time","group":"Pain points","name":"Lack of time","definition":"The prospect describes insufficient time or staff capacity as an ongoing business problem. Being busy during this particular phone call alone does not count."},
+  {"id":"pain_cost","group":"Pain points","name":"High costs","definition":"The prospect describes excessive existing business costs or pressure on margins, not just an objection to the offered product's price."},
+  {"id":"pain_tools","group":"Pain points","name":"Unsatisfactory tools","definition":"The prospect describes problems with an existing product, supplier, tool, or workflow."},
+  {"id":"objection_price","group":"Objections","name":"Price or budget","definition":"The prospect objects to the price, affordability, or budget required for the proposed offer."},
+  {"id":"objection_timing","group":"Objections","name":"Bad timing","definition":"The prospect postpones or resists buying because now is not a suitable time. Merely arranging another phone call does not establish a buying objection."},
+  {"id":"objection_trust","group":"Objections","name":"Trust or proof","definition":"The prospect doubts the provider, promised results, credibility, or return on investment and asks for reassurance or evidence."},
+  {"id":"objection_fit","group":"Objections","name":"Not a fit","definition":"The prospect says the offer does not meet their needs, is not relevant, or is unnecessary."},
+  {"id":"objection_switch","group":"Objections","name":"Switching effort","definition":"The prospect is concerned about migration, setup, disruption, learning, or the effort of changing providers."},
+  {"id":"intent_interested","group":"Buying signals","name":"Interested","definition":"The prospect explicitly expresses interest in trying, buying, or learning more about the offer. Politeness alone is insufficient."},
+  {"id":"intent_followup","group":"Buying signals","name":"Follow-up agreed","definition":"The participants explicitly agree to a follow-up action or meeting. An unanswered proposal is insufficient."},
+  {"id":"intent_declined","group":"Buying signals","name":"Declined","definition":"The prospect clearly declines the offer or asks not to proceed."},
+  {"id":"request_demo","group":"Requests","name":"Demo or more information","definition":"The prospect asks for a demonstration, explanation, written information, or examples about the offer."},
+  {"id":"request_feature","group":"Requests","name":"Specific capability","definition":"The prospect asks whether a particular capability, integration, or feature is available or says they require one."}
+]

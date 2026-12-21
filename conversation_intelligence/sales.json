@@ -1,0 +1,44 @@
+{
+  "version": "sales-2",
+  "kinds": {
+    "pain": [
+      "manual_work",
+      "cost",
+      "delay",
+      "risk",
+      "other"
+    ],
+    "objection": [
+      "price",
+      "timing",
+      "trust",
+      "fit",
+      "switching",
+      "other"
+    ],
+    "requirement": [
+      "product",
+      "process",
+      "other"
+    ],
+    "commitment": [
+      "next_step"
+    ],
+    "coaching": [
+      "discovery",
+      "listening",
+      "positioning",
+      "objection_handling",
+      "next_steps"
+    ],
+    "proposal": [
+      "next_step"
+    ]
+  },
+  "definitions": {
+    "commitment": "Explicitly agreed or promised action. An unanswered salesperson question or proposal is NOT an agreement.",
+    "proposal": "Suggested action without explicit acceptance.",
+    "coaching": "A supported strength or missed opportunity in a confirmed salesperson utterance. Do not infer tone or interruptions from text.",
+    "pain": "Stated difficulty or adverse consequence; avoid converting salesperson claims into prospect facts."
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "pain_manual",
+    "group": "Pain points",
+    "name": "Manual work",
+    "definition": "The prospect describes repetitive manual data entry or copying as a problem in their current workflow. A salesperson describing a hypothetical problem is not enough."
+  },
+  {
+    "id": "objection_price",
+    "group": "Objections",
+    "name": "Price or budget",
+    "definition": "The prospect says the offered product is too expensive or exceeds their budget. Existing operating costs alone do not count."
+  },
+  {
+    "id": "request_demo",
+    "group": "Requests",
+    "name": "Demo requested",
+    "definition": "The prospect asks for or explicitly agrees to a product demonstration."
+  }
+]

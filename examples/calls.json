@@ -1,0 +1,40 @@
+[
+  {
+    "id": "example-001",
+    "title": "Synthetic discovery call",
+    "source": "example",
+    "segments": [
+      {
+        "speaker": "Salesperson",
+        "text": "What is taking the most time in your workflow?"
+      },
+      {
+        "speaker": "Prospect",
+        "text": "We copy orders into spreadsheets by hand every afternoon. It takes two hours."
+      },
+      {
+        "speaker": "Salesperson",
+        "text": "Would a demo next week be useful?"
+      },
+      {
+        "speaker": "Prospect",
+        "text": "Yes, let us book a demo next Tuesday."
+      }
+    ]
+  },
+  {
+    "id": "example-002",
+    "title": "Synthetic pricing call",
+    "source": "example",
+    "segments": [
+      {
+        "speaker": "Salesperson",
+        "text": "Does the proposal fit your requirements?"
+      },
+      {
+        "speaker": "Prospect",
+        "text": "It has what we need, but the price is above our budget. We cannot buy this quarter."
+      }
+    ]
+  }
+]

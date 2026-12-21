@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sales Intelligence Engine</title>
+  <link rel="stylesheet" href="/labels.css">
+  <script defer src="/labels.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">Sales Intelligence Engine<span>Find the patterns in your conversations.</span></a><button id="settings-button">Settings & labels</button></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">YOUR CALL LIBRARY</p><h1>A clearer picture of your customers.</h1><p class="muted">Drop transcripts, classify with Jev, explore what comes up most.</p></div><div class="actions"><button id="stop" hidden>Stop</button><button id="retry" hidden>Retry failed</button><button id="classify" class="primary">Classify pending calls</button></div></section>
+    <section id="dropzone" tabindex="0" aria-label="Upload call transcripts"><div><strong>Drop call transcripts here</strong><span>TXT, JSON, JSONL, VTT or SRT. Audio files need transcription first.</span></div><div class="actions"><button id="files-button">Choose files</button><button id="folder-button">Choose folder</button></div><input id="files" type="file" multiple accept=".txt,.json,.jsonl,.vtt,.srt" hidden><input id="folder" type="file" multiple webkitdirectory hidden></section>
+    <p id="upload-status" role="status"></p>
+    <div id="notice" role="status"></div>
+    <section id="stats" class="stats"></section>
+    <div class="toolbar"><div class="tabs"><button id="calls-tab" class="selected">Calls</button><button id="insights-tab">Insights</button></div><p id="progress" class="muted" role="status"></p></div>
+    <section id="calls-view">
+      <div class="filters"><input id="search" type="search" placeholder="Search calls or transcript text" aria-label="Search calls"><select id="label-filter" aria-label="Filter by label"><option value="">All labels</option></select><select id="value-filter" aria-label="Label result"><option value="present">Present</option><option value="uncertain">Uncertain</option><option value="not_discussed">Not discussed</option><option value="absent">Explicitly absent</option></select><select id="status-filter" aria-label="Processing status"><option value="">Any status</option><option value="completed">Classified</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="running">Running</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Call</th><th>Labels</th><th>Status</th></tr></thead><tbody id="calls-body"></tbody></table></div>
+      <div class="pagination"><span id="call-count"></span><div><button id="previous">Previous</button><button id="next">Next</button></div></div>
+    </section>
+    <section id="insights-view" hidden><div class="insights-heading"><div><h2>What comes up most?</h2><p id="insight-denominator" class="muted"></p></div><select id="insight-group" aria-label="Insight category"></select></div><div id="insight-bars"></div><p class="muted small">Counts come from saved labels, not another model scan. A call can have several labels. Uncertain results are excluded from these bars.</p></section>
+  </main>
+  <dialog id="settings"><div class="dialog-heading"><h2>Settings & labels</h2><button class="close" data-close="settings" aria-label="Close settings">×</button></div><form id="key-form"><label for="api-key">Jev API key</label><div class="key-row"><input id="api-key" type="password" autocomplete="off" placeholder="Paste your TypeSafe API key"><button type="submit">Save key</button></div><p id="key-state" class="muted small"></p><p class="muted small">Classification sends transcript text to Jev. Your key stays on this backend and is never returned to the browser.</p></form><hr><div class="dialog-heading"><div><h3>What should Jev look for?</h3><p class="muted small">Each label is checked independently. Editing definitions makes existing calls pending for the new label set.</p></div><button id="add-label">Add label</button></div><div id="label-editor"></div><p id="settings-message" role="status"></p><button id="save-labels" class="primary">Save label definitions</button></dialog>
+  <dialog id="call-dialog"><div class="dialog-heading"><h2 id="detail-title"></h2><button class="close" data-close="call-dialog" aria-label="Close call">×</button></div><p id="detail-meta" class="muted"></p><div id="detail-labels"></div><h3>Transcript</h3><pre id="detail-transcript"></pre></dialog>
+</body>
+</html>
