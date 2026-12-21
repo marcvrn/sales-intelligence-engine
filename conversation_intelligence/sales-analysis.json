@@ -57,7 +57,7 @@
     "id": "objection_fit",
     "group": "Objections",
     "name": "Not a fit",
-    "definition": "The prospect says the offer does not meet their needs, is not relevant, or is unnecessary."
+    "definition": "The prospect explicitly says the offer is irrelevant, unnecessary, or cannot meet their underlying needs. Being busy, closed for holidays, short of budget, or postponing until later alone does not establish a fit objection."
   },
   {
     "id": "objection_switch",
@@ -81,7 +81,7 @@
     "id": "intent_declined",
     "group": "Buying signals",
     "name": "Declined",
-    "definition": "The prospect clearly declines the offer or asks not to proceed."
+    "definition": "The prospect explicitly rejects the offer or asks not to proceed. Deferring a decision, lacking availability now, or agreeing to discuss later while remaining open to the offer is not a rejection."
   },
   {
     "id": "value_time",
@@ -111,7 +111,7 @@
     "id": "sales_discovery",
     "group": "Sales behaviors",
     "name": "Explore the prospect situation",
-    "definition": "The salesperson asks an open question about the prospect's current situation, problem, or workflow and allows a substantive answer. A rhetorical question immediately answered by the salesperson does not count."
+    "definition": "The salesperson asks an open question about the prospect's situation, problem, or workflow and allows an answer. Closed yes/no questions about interest or availability do not count, even if the answer is detailed. A question asked by the prospect or immediately answered by the salesperson does not count."
   },
   {
     "id": "sales_impact",

@@ -8,11 +8,11 @@
   {"id":"objection_price","group":"Objections","name":"Price or budget","definition":"The prospect objects to the price, affordability, or budget required for the proposed offer."},
   {"id":"objection_timing","group":"Objections","name":"Bad timing","definition":"The prospect postpones or resists buying because now is not a suitable time. Merely arranging another phone call does not establish a buying objection."},
   {"id":"objection_trust","group":"Objections","name":"Trust or proof","definition":"The prospect doubts the provider, promised results, credibility, or return on investment and asks for reassurance or evidence."},
-  {"id":"objection_fit","group":"Objections","name":"Not a fit","definition":"The prospect says the offer does not meet their needs, is not relevant, or is unnecessary."},
+  {"id":"objection_fit","group":"Objections","name":"Not a fit","definition":"The prospect explicitly says the offer is irrelevant, unnecessary, or cannot meet their underlying needs. Being busy, closed for holidays, short of budget, or postponing until later alone does not establish a fit objection."},
   {"id":"objection_switch","group":"Objections","name":"Switching effort","definition":"The prospect is concerned about migration, setup, disruption, learning, or the effort of changing providers."},
   {"id":"intent_interested","group":"Buying signals","name":"Interested","definition":"The prospect explicitly expresses interest in trying, buying, or learning more about the offer. Politeness alone is insufficient."},
   {"id":"intent_followup","group":"Buying signals","name":"Follow-up agreed","definition":"The participants explicitly agree to a follow-up action or meeting. An unanswered proposal is insufficient."},
-  {"id":"intent_declined","group":"Buying signals","name":"Declined","definition":"The prospect clearly declines the offer or asks not to proceed."},
+  {"id":"intent_declined","group":"Buying signals","name":"Declined","definition":"The prospect explicitly rejects the offer or asks not to proceed. Deferring a decision, lacking availability now, or agreeing to discuss later while remaining open to the offer is not a rejection."},
   {"id":"request_demo","group":"Requests","name":"Demo or more information","definition":"The prospect asks for a demonstration, explanation, written information, or examples about the offer."},
   {"id":"request_feature","group":"Requests","name":"Specific capability","definition":"The prospect asks whether a particular capability, integration, or feature is available or says they require one."}
 ]
