@@ -36,7 +36,9 @@ def parser():
     run.add_argument('--call-id', help='Process one external or internal call ID')
     run.add_argument('--json', action='store_true')
     labels = commands.add_parser('labels', help='List labels, or load edited definitions')
-    labels.add_argument('--load', metavar='JSON_FILE')
+    label_source = labels.add_mutually_exclusive_group()
+    label_source.add_argument('--load', metavar='JSON_FILE')
+    label_source.add_argument('--preset', choices=['starter', 'sales'], help='Load a built-in label set; changed definitions require classification again')
     labels.add_argument('--json', action='store_true')
     stats = commands.add_parser('stats', help='Show imported, classified, pending, and failed counts')
     stats.add_argument('--json', action='store_true')
@@ -54,6 +56,13 @@ def parser():
     insights = commands.add_parser('insights', help='Rank labels by call count without calling a model')
     insights.add_argument('--group', help='For example: Pain points, Objections, Buying signals')
     insights.add_argument('--json', action='store_true')
+    report = commands.add_parser('report', help='Prepare saved statistics, sampled evidence, and report prompts; no API requests')
+    report.add_argument('kind', nargs='?', choices=['all', 'prospects', 'opportunities', 'playbook'], default='all')
+    report.add_argument('--rep', help='Exact representative name; required for a playbook of one specific person')
+    report.add_argument('--samples', type=int, default=12, help='Maximum 6,000-character excerpts to include (0–30, default 12)')
+    report.add_argument('--out', help='New output directory; defaults to private/reports/<timestamp>')
+    report.add_argument('--context', help='Optional business context text file, maximum 12,000 characters')
+    report.add_argument('--outcome-label', action='append', help='Label ID to compare against other labels; repeat for up to 6 custom signals')
     web = commands.add_parser('serve', help='Open the optional browser viewer')
     web.add_argument('--port', type=int, default=8765)
     return result
@@ -132,9 +141,10 @@ def run(args):
         elif args.command == 'classify':
             return classify(args)
         elif args.command == 'labels':
-            if args.load:
+            if args.load or args.preset:
+                path = Path(args.load) if args.load else Path(__file__).with_name('sales-analysis.json' if args.preset == 'sales' else 'labels.json')
                 with worker_lock(store.path):
-                    store.save_labels(json.loads(Path(args.load).read_text()))
+                    store.save_labels(json.loads(path.read_text()))
                 if not args.json:
                     print('Labels saved. Calls without results for these definitions are pending.')
             labels = store.labels()
@@ -189,6 +199,11 @@ def run(args):
                 print(f"Based on {stats['completed']} classified calls out of {stats['total']} imported.\n")
                 table(['Label', 'Group', 'Calls', '% of classified', 'Uncertain', 'Not discussed'], [[r['name'], r['group'], r['present'], f"{r['present'] / stats['completed']:.1%}", r['uncertain'], r['not_discussed']] for r in rows])
                 print('\nCalls may have several labels. These counts use saved results; no model request was made.')
+        elif args.command == 'report':
+            from .reports import write_report
+            directory, packet = write_report(store, args.kind, args.out, args.rep, args.samples, args.context, args.outcome_label)
+            print(f"Report pack: {directory}\n{packet['scope']['completed']} classified calls · {len(packet['evidence'])} sampled excerpts.")
+            print('summary.md contains computed facts. Read START_HERE.md to generate the narrative reports with your agent. No API request was made.')
     finally:
         store.close()
     return 0

@@ -119,6 +119,58 @@ Jev returns `present`, `absent`, `not_discussed`, or `uncertain` for each label.
 
 Long calls are classified in overlapping chunks. A clear occurrence in any chunk gives the call that label. Otherwise uncertainty takes precedence over explicit absence, which takes precedence over an undiscussed topic. This measures whether a theme appears anywhere in a call, not its final resolution.
 
+## Turn classifications into research, coaching, and a playbook
+
+The reporting workflow produces the evidence and prompts for three deliverables:
+
+| Report | What it covers |
+| --- | --- |
+| `prospects.md` | Pain points, common objections, acknowledged value propositions, decision criteria, movement toward or away from buying, and positioning opportunities |
+| `opportunities.md` | Demonstrated strengths, concrete missed opportunities, suggested alternatives, and coaching experiments |
+| `playbook.md` + `sales-agent.md` | Observed skill cards, conditional conversation flow, objection-response patterns, practice scenarios, and a reusable agent operating prompt |
+
+**Before classification**, use the sales preset for these reports:
+
+```sh
+conversations labels --preset sales
+conversations classify --limit 10
+# Review the pilot, then classify the rest:
+conversations classify
+```
+
+This preset has 24 labels: six pains, five objections, three buying signals, a purchase-commitment signal, three propositions the prospect explicitly values, and six salesperson behaviors. The behaviors are discovery, business impact, buying process, tailored value, objection clarification/check-back, and concrete next-step agreement. Customize them using the existing label export/load commands. `conversations labels --preset starter` restores the original 16-label set.
+
+Loading a different label set makes calls pending for that set. Existing results are retained but are not mixed into reports for a different set. The sales preset replaces the starter request labels; it is not an additive layer or a second classifier.
+
+After classification:
+
+```sh
+conversations report all
+
+# Focus on a specific representative, using their exact metadata name:
+conversations report playbook --rep "Example Rep" --samples 20
+
+# Add private business context and choose a new output directory:
+cp examples/report-context.md private/report-context.md
+# Fill in private/report-context.md before using it.
+conversations report all --context private/report-context.md --out private/reports/review-01
+```
+
+Each run writes a new private folder containing:
+
+- `summary.md`: computed label counts and coverage, ready to read immediately.
+- `data.json`: frozen counts, same-call signal comparisons, and bounded transcript excerpts with call IDs and character positions.
+- `prospects.prompt.md`, `opportunities.prompt.md`, and `playbook.prompt.md`: complete analysis instructions for the selected tasks.
+- `START_HERE.md`: how to run those prompts with your agent.
+
+The command **prepares the evidence and prompts; it does not automatically invoke a narrative model**. Ask your coding agent to read the prompt files and `data.json`, then write the requested reports in that directory. Jev continues to handle classification. There is no second API key or automatic upload in this workflow; using a hosted agent means sharing the supplied excerpts with that agent's provider.
+
+The defaults include at most 12 excerpts of 6,000 characters each, not the whole transcript library. Use `--samples 0` for counts only or up to `--samples 30` for more evidence. Samples favor label coverage and different calls, include outcome signals and available counterexamples, and are not random. They can still miss a useful technique or fail to prove a label; the prompts require the analyst to say so. Reports count **calls, not unique prospects**, and exclude pending, failed, and stale classifications.
+
+For custom outcome labels, repeat `--outcome-label YOUR_LABEL_ID`; this replaces the default comparison signals. The statistics preserve `absent`, `not_discussed`, and `uncertain` separately. They do not turn unmentioned behaviors into failures. Interest, follow-up, and purchase statements are not verified CRM outcomes; same-call association does not establish what caused a purchase.
+
+The [shared analysis rules](conversation_intelligence/prompts/system.md) require citations, exact quotes, visible uncertainty, and no fabricated findings. [Prospect research](conversation_intelligence/prompts/prospects.md), [coaching](conversation_intelligence/prompts/opportunities.md), and [skill transfer](conversation_intelligence/prompts/playbook.md) instructions are plain Markdown and can be adapted. A playbook of one salesperson needs attributable examples from that person; otherwise the output must be a team playbook or a list of evidence gaps.
+
 ## Configuration and private data
 
 | Setting | How to configure it |
@@ -192,6 +244,6 @@ Tests use temporary databases and mocked Jev responses; they require no API key 
 
 Existing transcript imports and older local-analysis data are retained when upgrading. The terminal and browser use the new Jev label results; older local findings are not presented as Jev classifications.
 
-This version does not fetch new calls directly from Aircall, transcribe audio, discover arbitrary new labels automatically, or provide a natural-language chatbot. Add a new question by defining its label, classify once, then query its saved results.
+This version does not fetch new calls directly from Aircall, transcribe audio, discover arbitrary new labels automatically, join CRM outcomes, or automatically generate narrative reports. Add a new question by defining its label, classify once, then query its saved results.
 
 MIT license. Keep databases, transcript exports, and API keys out of a public repository.
