@@ -63,6 +63,15 @@ def parser():
     report.add_argument('--out', help='New output directory; defaults to private/reports/<timestamp>')
     report.add_argument('--context', help='Optional business context text file, maximum 12,000 characters')
     report.add_argument('--outcome-label', action='append', help='Label ID to compare against other labels; repeat for up to 6 custom signals')
+    executive = commands.add_parser('executive', help='Prepare executive briefs from finished reports, or export them as PDFs; no API requests')
+    executive_commands = executive.add_subparsers(dest='executive_action', required=True)
+    prepare = executive_commands.add_parser('prepare', help='Snapshot finished reports and prepare executive-writing instructions')
+    prepare.add_argument('directory', help='Directory containing the finished Markdown reports')
+    prepare.add_argument('--out', help='New private workspace; default: <report directory>/executive')
+    render = executive_commands.add_parser('render', help='Export edited executive Markdown briefs to shareable PDFs')
+    render.add_argument('directory', help='Executive workspace produced by prepare')
+    render.add_argument('--out', help='New PDF-only directory; default: <executive workspace>/pdf')
+    render.add_argument('--brand', default='Sales Intelligence Engine', help='Organization or report brand shown in the page footer')
     web = commands.add_parser('serve', help='Open the optional browser viewer')
     web.add_argument('--port', type=int, default=8765)
     return result
@@ -99,6 +108,19 @@ def classify(args):
 
 
 def run(args):
+    if args.command == 'executive':
+        from .executive import prepare_executive, render_executive
+        if args.executive_action == 'prepare':
+            directory, names = prepare_executive(args.directory, args.out)
+            print(f'Executive workspace: {directory}\n{len(names)} reports ready for executive editing.')
+            print('Read START_HERE.md with your agent to write the briefs, then run conversations executive render. No API request was made.')
+        else:
+            directory, pages = render_executive(args.directory, args.out, args.brand)
+            print(f'PDFs: {directory}')
+            for name, count in pages.items():
+                print(f'{name}: {count} page(s)')
+            print('Share the PDFs only; the executive workspace also contains private source reports.')
+        return 0
     if args.command == 'serve':
         from .label_web import serve
         serve(args.db, args.port)

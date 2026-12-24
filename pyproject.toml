@@ -10,6 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 [project.optional-dependencies]
+pdf = ["reportlab>=4.4,<5"]
 mlx = ["mlx-lm==0.26.2", "transformers==4.57.6"]
 [project.scripts]
 conversations = "conversation_intelligence.__main__:main"

@@ -25,6 +25,8 @@ recordings/
 output/
 outputs/
 reports/
+executive/
+*.pdf
 *.local.json
 *.local.toml
 *.local.yaml
