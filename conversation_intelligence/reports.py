@@ -198,6 +198,7 @@ This folder is private: data.json includes sampled transcript excerpts and repre
 1. Review summary.md for computed counts and coverage. If there are no classified calls, classify first and generate a new report pack.
 2. In your chosen coding agent, ask: "Read the .prompt.md files and data.json in this directory. Follow each report task, write the requested Markdown reports here, and keep evidence citations. Do not fetch the original transcript collection or send data to other services."
 3. Review every proposed skill rule against its cited excerpt before training another salesperson or agent. The prompts request prospects.md, opportunities.md, playbook.md, and sales-agent.md when all three tasks are selected.
+4. For management and the sales team, create executive editions of the finished documents: run `conversations executive prepare .` here, follow `executive/START_HERE.md`, then `conversations executive render executive`. Install PDF support with `pip install '.[pdf]'` from the repository. Share only the exported PDFs.
 
 The local command prepares evidence and prompts; it does not automatically invoke a narrative model. If you use a hosted agent, the excerpts you give that agent are shared with its provider. No new provider is configured by this tool.
 
